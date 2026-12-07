@@ -25,18 +25,20 @@ const INITIAL_SEATS: SeatItem[] = ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8
   status: id === 'A1' || id === 'A2' ? 'sold' : 'free',
 }));
 
+const INITIAL_STATS = {
+  accepted: 1,
+  conflicts: 299,
+  deadlocks: 0,
+  overbook: 0,
+};
+
 export function TicketFlowStage({ variant = 'compact' }: TicketFlowStageProps) {
   const { locale } = useLanguage();
   const [seats, setSeats] = useState<SeatItem[]>(INITIAL_SEATS);
   const [selectedIds, setSelectedIds] = useState<string[]>(['A4', 'A5']);
   const [isSimulating, setIsSimulating] = useState(false);
   const [lastBookedIds, setLastBookedIds] = useState<string[] | null>(null);
-  const [stats, setStats] = useState({
-    accepted: 1,
-    conflicts: 299,
-    deadlocks: 0,
-    overbook: 0,
-  });
+  const [stats, setStats] = useState(INITIAL_STATS);
   const [logs, setLogs] = useState<TraceLine[]>([
     {
       id: 1,
@@ -161,6 +163,7 @@ export function TicketFlowStage({ variant = 'compact' }: TicketFlowStageProps) {
     setSeats(INITIAL_SEATS);
     setSelectedIds(['A4', 'A5']);
     setLastBookedIds(null);
+    setStats(INITIAL_STATS);
     pushLog(
       'SQL',
       'neutral',
@@ -171,7 +174,10 @@ export function TicketFlowStage({ variant = 'compact' }: TicketFlowStageProps) {
   };
 
   return (
-    <div className="workbench" aria-label="TicketFlow interactive simulator">
+    <section
+      className="workbench"
+      aria-label={locale === 'ru' ? 'Интерактивный симулятор TicketFlow' : 'TicketFlow interactive simulator'}
+    >
       <div className="workbench-bar">
         <span className="workbench-bar-title">
           <span
@@ -204,7 +210,11 @@ export function TicketFlowStage({ variant = 'compact' }: TicketFlowStageProps) {
           </span>
         </div>
 
-        <div className="tf-hall-grid" role="group" aria-label="Hall seats">
+        <div
+          className="tf-hall-grid"
+          role="group"
+          aria-label={locale === 'ru' ? 'Места сектора A' : 'Sector A seats'}
+        >
           {seats.map((seat) => {
             const isSelected = selectedIds.includes(seat.id) && seat.status === 'free';
             const stateClass =
@@ -244,7 +254,7 @@ export function TicketFlowStage({ variant = 'compact' }: TicketFlowStageProps) {
         <div className="tf-controls">
           <button
             type="button"
-            className="btn-primary btn-sm"
+            className="btn-signal-amber btn-sm"
             onClick={runFlashSale}
             disabled={isSimulating}
           >
@@ -306,7 +316,7 @@ export function TicketFlowStage({ variant = 'compact' }: TicketFlowStageProps) {
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 

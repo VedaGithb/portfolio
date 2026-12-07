@@ -61,9 +61,19 @@ export interface PortfolioContent {
     locationLabel: string;
     githubUrl: string;
     githubHandle: string;
+    githubDisplay: string;
     telegramUrl: string;
     telegramHandle: string;
+    telegramDisplay: string;
     email: string;
+    portfolioRepoUrl: string;
+    lmsLiveUrl: string;
+  };
+  a11y: {
+    skipToContent: string;
+    primaryNav: string;
+    projectShortcuts: string;
+    langSwitch: string;
   };
   nav: {
     work: string;
@@ -72,13 +82,12 @@ export interface PortfolioContent {
     contact: string;
   };
   hero: {
+    indexLabel: string;
     kicker: string;
     aiBadge: string;
     headlineLines: readonly [string, string, string];
     bioLead: string;
     bioTail: string;
-    aiNoteLabel: string;
-    aiNoteText: string;
     ctaWork: string;
     ctaContact: string;
     ledgerTitle: string;
@@ -102,16 +111,22 @@ export interface PortfolioContent {
   };
   actions: {
     openCase: string;
+    openCaseShort: string;
     openDemo: string;
     openGithub: string;
+    liveBadge: string;
     backToIndex: string;
     nextProject: string;
     copyCmd: string;
     copied: string;
+    cmdCopiedStatus: string;
     copyEmail: string;
+    emailCopiedStatus: string;
     sendEmail: string;
   };
   caseLabels: {
+    casePrefix: string;
+    specLabel: string;
     problemHeading: string;
     problemSub: string;
     pipelineHeading: string;
@@ -131,4 +146,3 @@ export interface PortfolioContent {
   projects: readonly ProjectSpec[];
   craftRows: readonly CraftRow[];
 }
-

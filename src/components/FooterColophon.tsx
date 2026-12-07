@@ -1,20 +1,33 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { useMoscowTime } from './Masthead';
+import { MoscowClock } from './MoscowClock';
 
 export function FooterColophon() {
   const { content } = useLanguage();
-  const mskTime = useMoscowTime();
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(content.meta.email);
       setCopiedEmail(true);
-      window.setTimeout(() => setCopiedEmail(false), 2000);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopiedEmail(false);
+        copyTimerRef.current = null;
+      }, 2000);
     } catch {
-      // Fallback if clipboard API is unavailable
       window.location.href = `mailto:${content.meta.email}`;
     }
   };
@@ -37,7 +50,7 @@ export function FooterColophon() {
             <span className="contact-channel">{content.contact.telegramLabel}</span>
             <span className="contact-value">{content.meta.telegramHandle}</span>
             <span className="ledger-action">
-              <span className="ledger-action-text">t.me/Zitkoy</span>
+              <span className="ledger-action-text">{content.meta.telegramDisplay}</span>
               <ArrowUpRight size={16} aria-hidden="true" />
             </span>
           </a>
@@ -49,7 +62,7 @@ export function FooterColophon() {
             className="contact-ledger-row"
           >
             <span className="contact-channel">{content.contact.githubLabel}</span>
-            <span className="contact-value">github.com/VedaGithb</span>
+            <span className="contact-value">{content.meta.githubDisplay}</span>
             <span className="ledger-action">
               <span className="ledger-action-text">{content.meta.githubHandle}</span>
               <ArrowUpRight size={16} aria-hidden="true" />
@@ -64,7 +77,6 @@ export function FooterColophon() {
                 type="button"
                 className="btn-ghost btn-sm"
                 onClick={handleCopyEmail}
-                aria-label={content.actions.copyEmail}
               >
                 {copiedEmail ? (
                   <Check size={13} aria-hidden="true" />
@@ -80,6 +92,9 @@ export function FooterColophon() {
                 {content.actions.sendEmail}
                 <ArrowUpRight size={13} aria-hidden="true" />
               </a>
+              <span className="sr-only" role="status" aria-live="polite">
+                {copiedEmail ? content.actions.emailCopiedStatus : ''}
+              </span>
             </div>
           </div>
         </div>
@@ -87,11 +102,10 @@ export function FooterColophon() {
         <div className="colophon-bar">
           <span>{content.contact.colophonNote}</span>
           <span>
-            {content.meta.locationLabel} · {mskTime}
+            {content.meta.locationLabel} · <MoscowClock />
           </span>
         </div>
       </div>
     </footer>
   );
 }
-

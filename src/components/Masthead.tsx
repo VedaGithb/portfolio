@@ -1,27 +1,6 @@
-import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'motion/react';
 import { useLanguage } from '../context/LanguageContext';
-
-export function useMoscowTime(): string {
-  const formatMsk = () =>
-    new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Europe/Moscow',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: false,
-    }).format(new Date());
-
-  const [clock, setClock] = useState<string>(formatMsk);
-
-  useEffect(() => {
-    const id = window.setInterval(() => setClock(formatMsk()), 1000);
-    return () => window.clearInterval(id);
-  }, []);
-
-  return clock;
-}
 
 export function Masthead() {
   const { locale, setLocale, content } = useLanguage();
@@ -45,7 +24,7 @@ export function Masthead() {
             <span className="masthead-role">{content.meta.role}</span>
           </div>
 
-          <nav className="masthead-nav" aria-label="Primary navigation">
+          <nav className="masthead-nav" aria-label={content.a11y.primaryNav}>
             <div className="nav-links">
               <Link to="/#work" className="nav-link">
                 {content.nav.work}
@@ -61,7 +40,7 @@ export function Masthead() {
               </Link>
             </div>
 
-            <div className="nav-indices" aria-label="Project shortcuts">
+            <div className="nav-indices" role="group" aria-label={content.a11y.projectShortcuts}>
               {content.projects.map((p) => {
                 const active = location.pathname === `/work/${p.slug}`;
                 return (
@@ -69,6 +48,8 @@ export function Masthead() {
                     key={p.slug}
                     to={`/work/${p.slug}`}
                     className={`nav-index-pill ${active ? 'is-active' : ''}`}
+                    aria-label={`${p.index} — ${p.title}`}
+                    aria-current={active ? 'page' : undefined}
                     title={p.title}
                   >
                     {p.index}
@@ -77,7 +58,7 @@ export function Masthead() {
               })}
             </div>
 
-            <div className="lang-switch" role="group" aria-label="Language switch">
+            <div className="lang-switch" role="group" aria-label={content.a11y.langSwitch}>
               <button
                 type="button"
                 className={`lang-btn ${locale === 'ru' ? 'is-active' : ''}`}
@@ -101,4 +82,3 @@ export function Masthead() {
     </>
   );
 }
-

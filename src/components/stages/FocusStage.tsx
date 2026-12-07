@@ -78,20 +78,41 @@ export function FocusStage({ variant = 'compact' }: FocusStageProps) {
     setTodaySessions((s) => s + 1);
     setYourMinutes(nextMinutes);
     setMongoNote(
-      `db.tasks.updateOne($inc: +1500s) -> rank: "${resolveRank(nextMinutes, 'ru')}"`,
+      `db.tasks.updateOne($inc: +1500s) -> rank: "${resolveRank(nextMinutes, locale)}"`,
     );
   };
 
   const leaders = [
     { name: 'aleksey_dev', minutes: 420, isYou: false },
-    { name: 'vlad_zitkoy (you)', minutes: yourMinutes, isYou: true },
+    { name: locale === 'ru' ? 'vlad_zitkoy (вы)' : 'vlad_zitkoy (you)', minutes: yourMinutes, isYou: true },
     { name: 'marina_ts', minutes: 290, isYou: false },
   ].sort((a, b) => b.minutes - a.minutes);
 
   const dailyGoalPct = Math.min(Math.round((todaySessions / 6) * 100), 100);
 
+  const modeBadgeText =
+    mode === 'focus'
+      ? locale === 'ru'
+        ? 'ФОКУС 25:00'
+        : 'WORK 25:00'
+      : locale === 'ru'
+        ? 'ОТДЫХ 05:00'
+        : 'BREAK 05:00';
+
+  const ringModeLabel =
+    mode === 'focus'
+      ? locale === 'ru'
+        ? 'ФОКУС-СЕССИЯ'
+        : 'FOCUS SESSION'
+      : locale === 'ru'
+        ? 'ПЕРЕРЫВ'
+        : 'SHORT BREAK';
+
   return (
-    <div className="workbench" aria-label="FOCUS Pomodoro and MongoDB rank simulator">
+    <section
+      className="workbench"
+      aria-label={locale === 'ru' ? 'Интерактивный Pomodoro-стенд FOCUS' : 'FOCUS Pomodoro and MongoDB rank simulator'}
+    >
       <div className="workbench-bar">
         <span className="workbench-bar-title">
           <span
@@ -100,7 +121,7 @@ export function FocusStage({ variant = 'compact' }: FocusStageProps) {
           />
           FOCUS. · TIMER &amp; MONGODB AGGREGATION
         </span>
-        <span>{mode === 'focus' ? 'WORK 25:00' : 'BREAK 05:00'}</span>
+        <span>{modeBadgeText}</span>
       </div>
 
       <div className="fc-grid">
@@ -133,9 +154,7 @@ export function FocusStage({ variant = 'compact' }: FocusStageProps) {
               <span className="fc-time">
                 {mins}:{secs}
               </span>
-              <span className="fc-mode-label">
-                {mode === 'focus' ? 'FOCUS SESSION' : 'SHORT BREAK'}
-              </span>
+              <span className="fc-mode-label">{ringModeLabel}</span>
             </div>
           </div>
 
@@ -144,7 +163,7 @@ export function FocusStage({ variant = 'compact' }: FocusStageProps) {
               type="button"
               className="fc-icon-btn"
               onClick={handleToggleMode}
-              aria-label={locale === 'ru' ? 'Переключить Focus / Break' : 'Switch Focus / Break'}
+              aria-label={locale === 'ru' ? 'Переключить режим: фокус или перерыв' : 'Switch Focus / Break mode'}
               title={locale === 'ru' ? 'Переключить Focus / Break' : 'Switch Focus / Break'}
             >
               <SkipForward size={14} aria-hidden="true" />
@@ -153,7 +172,15 @@ export function FocusStage({ variant = 'compact' }: FocusStageProps) {
               type="button"
               className="fc-icon-btn is-primary"
               onClick={() => setIsActive((a) => !a)}
-              aria-label={isActive ? 'Pause' : 'Start'}
+              aria-label={
+                isActive
+                  ? locale === 'ru'
+                    ? 'Пауза'
+                    : 'Pause'
+                  : locale === 'ru'
+                    ? 'Запустить таймер'
+                    : 'Start timer'
+              }
             >
               {isActive ? (
                 <Pause size={14} aria-hidden="true" />
@@ -178,7 +205,7 @@ export function FocusStage({ variant = 'compact' }: FocusStageProps) {
             onClick={handleCompleteSession}
           >
             <Plus size={13} aria-hidden="true" />
-            {locale === 'ru' ? '+25 мин (Финиш блока)' : '+25m (Complete block)'}
+            {locale === 'ru' ? '+25 мин · Финиш' : '+25m · Complete'}
           </button>
         </div>
 
@@ -193,23 +220,33 @@ export function FocusStage({ variant = 'compact' }: FocusStageProps) {
                 marginBottom: '0.55rem',
               }}
             >
-              <span className="mono" style={{ fontSize: '0.7rem', color: 'var(--fg-dim)' }}>
+              <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--fg-dim)' }}>
                 {locale === 'ru' ? 'ДНЕВНАЯ ЦЕЛЬ' : 'TODAY GOAL'}
               </span>
               <span className="mono" style={{ fontSize: '0.74rem', color: 'var(--fg)' }}>
                 {todaySessions}/6 · {dailyGoalPct}%
               </span>
             </div>
-            <div className="vl-progress-track">
+            <div
+              className="vl-progress-track"
+              role="progressbar"
+              aria-valuenow={dailyGoalPct}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label={locale === 'ru' ? 'Прогресс дневной цели фокус-сессий' : 'Daily focus goal progress'}
+            >
               <div
                 className="vl-progress-fill"
-                style={{ width: `${dailyGoalPct}%`, background: 'var(--signal-coral)' }}
+                style={{
+                  transform: `scaleX(${dailyGoalPct / 100})`,
+                  background: 'var(--signal-coral)',
+                }}
               />
             </div>
             <div
               className="mono"
               style={{
-                fontSize: '0.7rem',
+                fontSize: '0.72rem',
                 color: 'var(--fg-dim)',
                 marginTop: '0.65rem',
               }}
@@ -269,7 +306,6 @@ export function FocusStage({ variant = 'compact' }: FocusStageProps) {
           <span>localStorage: timer_seconds</span>
         </div>
       )}
-    </div>
+    </section>
   );
 }
-

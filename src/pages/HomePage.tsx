@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowDownRight, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { useMoscowTime } from '../components/Masthead';
+import { MoscowClock } from '../components/MoscowClock';
 import { TicketFlowStage } from '../components/stages/TicketFlowStage';
 import { VedaLearnStage } from '../components/stages/VedaLearnStage';
 import { FocusStage } from '../components/stages/FocusStage';
@@ -24,7 +24,6 @@ function renderWorkbench(slug: ProjectSlug) {
 
 export function HomePage() {
   const { content } = useLanguage();
-  const mskTime = useMoscowTime();
 
   useEffect(() => {
     document.title = content.meta.siteTitle;
@@ -37,10 +36,10 @@ export function HomePage() {
         <div className="sheet sheet-guided">
           <div className="hero-meta-strip">
             <div className="hero-meta-group">
-              <span>INDEX 2026</span>
+              <span className="hero-meta-hide-sm">{content.hero.indexLabel}</span>
               <span>
                 <span className="status-dot" />
-                {content.meta.locationLabel} · {mskTime}
+                {content.meta.locationLabel} · <MoscowClock />
               </span>
               <a href="#ai-workflow" className="hero-ai-pill">
                 {content.hero.aiBadge}
@@ -50,6 +49,7 @@ export function HomePage() {
               href={content.meta.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
+              className="hero-meta-hide-sm"
               style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}
             >
               {content.meta.githubHandle}
@@ -73,6 +73,7 @@ export function HomePage() {
                     }}
                   >
                     {line}
+                    {idx < content.hero.headlineLines.length - 1 ? ' ' : ''}
                   </motion.span>
                 </span>
               ))}
@@ -81,14 +82,9 @@ export function HomePage() {
 
           <div className="hero-split">
             <div className="hero-bio-col">
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
                 <p className="hero-bio-text">{content.hero.bioLead}</p>
                 <p className="hero-bio-text">{content.hero.bioTail}</p>
-              </div>
-
-              <div className="hero-ai-callout">
-                <span className="hero-ai-callout-label">{content.hero.aiNoteLabel}</span>
-                <p className="hero-ai-callout-text">{content.hero.aiNoteText}</p>
               </div>
 
               <div className="cta-row">
@@ -142,7 +138,7 @@ export function HomePage() {
       <section id="work">
         <div className="rule-bottom">
           <div className="sheet sheet-guided section-band-head">
-            <span>{content.sections.workTitle}</span>
+            <h2 className="section-band-heading">{content.sections.workTitle}</h2>
             <span>{content.sections.workCount}</span>
           </div>
         </div>
@@ -167,11 +163,11 @@ export function HomePage() {
                         <span className="chapter-index">{project.index}</span>
                         <span className="chapter-kind">
                           {project.liveUrl && <span className="status-dot" />}
-                          {project.liveUrl ? 'LIVE PRODUCTION' : project.year}
+                          {project.liveUrl ? content.actions.liveBadge : project.year}
                         </span>
                       </div>
 
-                      <h2 className="chapter-title">{project.title}</h2>
+                      <h3 className="chapter-title">{project.title}</h3>
                       <p className="chapter-summary">{project.summary}</p>
                     </div>
 
@@ -187,10 +183,12 @@ export function HomePage() {
                     <div>
                       <div className="stack-inline" aria-label="Tech stack">
                         {project.stack.map((tech, tIdx) => (
-                          <span key={tech} style={{ color: 'var(--fg-muted)', marginInline: 0 }}>
+                          <span key={tech}>
                             {tech}
                             {tIdx < project.stack.length - 1 && (
-                              <span aria-hidden="true"> / </span>
+                              <span className="stack-sep" aria-hidden="true">
+                                /
+                              </span>
                             )}
                           </span>
                         ))}
@@ -209,7 +207,7 @@ export function HomePage() {
                               <ArrowUpRight size={15} aria-hidden="true" />
                             </a>
                             <Link to={`/work/${project.slug}`} className="btn-ghost">
-                              {content.actions.openCase}
+                              {content.actions.openCaseShort}
                               <ArrowRight size={15} aria-hidden="true" />
                             </Link>
                           </>
@@ -263,7 +261,7 @@ export function HomePage() {
 
               <div className="cta-row">
                 <a
-                  href="https://github.com/VedaGithb/portfolio"
+                  href={content.meta.portfolioRepoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-ghost"
@@ -293,7 +291,7 @@ export function HomePage() {
       <section id="craft" className="craft-section">
         <div className="sheet sheet-guided">
           <div className="section-band-head">
-            <span>{content.sections.craftTitle}</span>
+            <h2 className="section-band-heading">{content.sections.craftTitle}</h2>
             <span>{content.sections.craftSubtitle}</span>
           </div>
 
@@ -322,4 +320,3 @@ export function HomePage() {
     </div>
   );
 }
-

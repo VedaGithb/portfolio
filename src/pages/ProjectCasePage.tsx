@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy } from 'lucide-react';
@@ -25,6 +25,7 @@ export function ProjectCasePage() {
   const { slug } = useParams<{ slug: string }>();
   const { content } = useLanguage();
   const [copiedCmd, setCopiedCmd] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
 
   const currentIdx = content.projects.findIndex((p) => p.slug === slug);
   const project = currentIdx !== -1 ? content.projects[currentIdx] : undefined;
@@ -37,6 +38,14 @@ export function ProjectCasePage() {
     };
   }, [project, content.meta.authorName, content.meta.siteTitle]);
 
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
   if (!project) {
     return <Navigate to="/" replace />;
   }
@@ -47,7 +56,13 @@ export function ProjectCasePage() {
     try {
       await navigator.clipboard.writeText(project.quickstartCmd);
       setCopiedCmd(true);
-      window.setTimeout(() => setCopiedCmd(false), 2000);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopiedCmd(false);
+        copyTimerRef.current = null;
+      }, 2000);
     } catch {
       // Ignore clipboard failures in restricted environments
     }
@@ -66,6 +81,28 @@ export function ProjectCasePage() {
             <ArrowLeft size={14} aria-hidden="true" />
             {content.actions.backToIndex}
           </Link>
+
+          <div
+            className="case-mobile-indices"
+            role="group"
+            aria-label={content.a11y.projectShortcuts}
+          >
+            {content.projects.map((p) => {
+              const isCurrent = p.slug === project.slug;
+              return (
+                <Link
+                  key={p.slug}
+                  to={`/work/${p.slug}`}
+                  className={`case-mobile-pill ${isCurrent ? 'is-active' : ''}`}
+                  aria-label={`${p.index} — ${p.title}`}
+                  aria-current={isCurrent ? 'page' : undefined}
+                >
+                  {p.index}
+                </Link>
+              );
+            })}
+          </div>
+
           <span style={{ color: 'var(--fg-dim)' }}>
             {project.index} / 0{content.projects.length} · {project.category}
           </span>
@@ -73,7 +110,7 @@ export function ProjectCasePage() {
 
         <section className="case-hero">
           <div className="hero-kicker">
-            CASE {project.index} · {project.year}
+            {content.caseLabels.casePrefix} {project.index} · {project.year}
           </div>
           <h1 className="case-title">{project.title}</h1>
           <p className="case-lead">{project.summary}</p>
@@ -105,15 +142,32 @@ export function ProjectCasePage() {
               type="button"
               className="cmd-copy-box"
               onClick={handleCopyCmd}
-              aria-label={content.actions.copyCmd}
+              title={content.actions.copyCmd}
             >
               <span>$ {project.quickstartCmd}</span>
-              {copiedCmd ? (
-                <Check size={14} style={{ flexShrink: 0, color: 'var(--signal-green)' }} />
-              ) : (
-                <Copy size={14} style={{ flexShrink: 0 }} />
-              )}
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.35rem',
+                  flexShrink: 0,
+                  color: copiedCmd ? 'var(--signal-green)' : 'var(--fg-muted)',
+                }}
+              >
+                {copiedCmd ? (
+                  <>
+                    <Check size={14} aria-hidden="true" />
+                    <span>{content.actions.copied}</span>
+                  </>
+                ) : (
+                  <Copy size={14} aria-hidden="true" />
+                )}
+              </span>
             </button>
+
+            <span className="sr-only" role="status" aria-live="polite">
+              {copiedCmd ? content.actions.cmdCopiedStatus : ''}
+            </span>
           </div>
 
           {project.coldStartNote && (
@@ -197,7 +251,7 @@ export function ProjectCasePage() {
         {/* Spec Table */}
         <section className="case-two-col">
           <div className="case-col-label">
-            <div className="case-section-label">SPECIFICATION</div>
+            <div className="case-section-label">{content.caseLabels.specLabel}</div>
             <h2 className="case-section-heading">{project.specHeading}</h2>
           </div>
           <div className="case-col-body" style={{ overflowX: 'auto' }}>
@@ -243,4 +297,3 @@ export function ProjectCasePage() {
     </motion.div>
   );
 }
-

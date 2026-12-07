@@ -9,9 +9,19 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioContent> = {
       locationLabel: 'MSK · UTC+3',
       githubUrl: 'https://github.com/VedaGithb',
       githubHandle: '@VedaGithb',
+      githubDisplay: 'github.com/VedaGithb',
       telegramUrl: 'https://t.me/Zitkoy',
       telegramHandle: '@Zitkoy',
+      telegramDisplay: 't.me/Zitkoy',
       email: 'vladadyukov890@gmail.com',
+      portfolioRepoUrl: 'https://github.com/VedaGithb/portfolio',
+      lmsLiveUrl: 'https://lms-client-k1nz.onrender.com',
+    },
+    a11y: {
+      skipToContent: 'Перейти к основному контенту',
+      primaryNav: 'Основная навигация',
+      projectShortcuts: 'Быстрый переход к кейсам',
+      langSwitch: 'Выбор языка',
     },
     nav: {
       work: 'Проекты 03',
@@ -20,20 +30,18 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioContent> = {
       contact: 'Контакт',
     },
     hero: {
+      indexLabel: 'ПОРТФОЛИО 2026',
       kicker: 'ИНЖЕНЕРНОЕ ПОРТФОЛИО · REACT 19 / TYPESCRIPT / NODE.JS',
-      aiBadge: 'BUILT WITH AI ORCHESTRATION',
+      aiBadge: 'Собрано с агентным ИИ',
       headlineLines: [
-        'Веб-системы с чистой',
-        'архитектурой, строгими типами',
-        'и предсказуемым поведением.',
+        'Fullstack-системы',
+        'на TypeScript, React',
+        'и PostgreSQL.',
       ],
       bioLead:
-        'Меня зовут Влад. Проектирую fullstack-приложения на TypeScript, React 19 и Node.js: от транзакционных движков с PostgreSQL и Redis до интерактивных клиентских интерфейсов.',
+        'Меня зовут Влад. Проектирую веб-приложения на TypeScript, React 19 и Node.js — от конкурентных транзакций в PostgreSQL и Redis до интерактивных интерфейсов.',
       bioTail:
-        'Ниже собраны три основных проекта. Для каждого доступен живой интерактивный стенд прямо на странице и детальный разбор инженерных решений.',
-      aiNoteLabel: 'СОЗДАНО В СВЯЗКЕ С АГЕНТНЫМ ИИ',
-      aiNoteText:
-        'Эта визитка намеренно спроектирована при помощи ИИ-агента как демонстрация инженерного управления ИИ: прямой аудит кода трёх репозиториев, жёсткий запрет на шаблонные карточки, живые интерактивные стенды и авто-проверка в браузере.',
+        'Ниже три основных проекта: к каждому приложен рабочий интерактивный стенд и разбор архитектуры.',
       ctaWork: 'Смотреть проекты',
       ctaContact: 'Связаться',
       ledgerTitle: 'Избранные системы',
@@ -41,37 +49,37 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioContent> = {
       openCase: 'Открыть разбор',
     },
     aiWorkflow: {
-      bandLeft: 'AI-ASSISTED ENGINEERING · КАК СОЗДАН ЭТОТ САЙТ',
-      bandRight: 'HUMAN DIRECTION × AGENTIC EXECUTION',
-      kicker: 'ПРОЗРАЧНЫЙ ПРОЦЕСС РАЗРАБОТКИ',
-      heading: 'ИИ как инженерный инструмент, а не генератор шаблонов.',
+      bandLeft: 'АГЕНТНЫЙ ИИ · КАК СОЗДАН ЭТОТ САЙТ',
+      bandRight: 'КОНТРОЛЬ АРХИТЕКТУРЫ × АГЕНТНАЯ СБОРКА',
+      kicker: 'ПРОЦЕСС РАЗРАБОТКИ',
+      heading: 'Как этот сайт собран с агентным ИИ.',
       lead:
-        'Этот сайт построен в связке с агентным ИИ под строгим архитектурным контролем. Вместо типового лендинга с выдуманными текстами выстроен проверяемый конвейер: чтение реального кода проектов → проектирование дизайн-системы без карточек → разработка интерактивных моделей → автоматическая браузерная верификация.',
+        'Цифры, схемы и симуляторы взяты напрямую из моих репозиториев: агент разобрал SQL-миграции, контроллеры и отчёты k6, собрал интерактивные модели на React и прогнал вёрстку в Chromium.',
       repoCta: 'Исходный код визитки на GitHub',
       steps: [
         {
           num: '01',
           title: 'Анализ реальных репозиториев',
           detail:
-            'Агент изучил исходники TicketFlow, LMS и Anti-procrastination_app: SQL-схемы init.sql, пороги рангов в SessionController.js, журнал архитектурных решений decisions.md и отчёты нагрузочного теста k6.',
+            'Агент изучил исходники TicketFlow, LMS и Anti-procrastination_app: SQL-схемы init.sql, пороги рангов в SessionController.js, журнал решений decisions.md и отчёты нагрузочного теста k6.',
         },
         {
           num: '02',
-          title: 'Жёсткие дизайн-ограничения',
+          title: 'Дизайн без карточных шаблонов',
           detail:
-            'Задан полный запрет на ИИ-штампы: нулевой border-radius у секций, отказ от карточных сеток, эмодзи и неоновых градиентов в пользу швейцарской модульной сетки и линий 1px.',
+            'Вёрстка построена на швейцарской модульной сетке с линиями 1px, строгой типографикой Onest + JetBrains Mono и нулевым border-radius у секций.',
         },
         {
           num: '03',
           title: 'Интерактивные микро-стенды',
           detail:
-            'Для каждого проекта вместо статичных картинок написаны рабочие React-модели: симулятор конкурентного выкупа мест, плеер уроков с памятью скролла и Pomodoro-счётчик с пересчётом рангов.',
+            'Для каждого проекта вместо статичных скриншотов написаны рабочие React-модели: симулятор конкурентного выкупа мест, плеер уроков и Pomodoro-счётчик с пересчётом рангов.',
         },
         {
           num: '04',
           title: 'Строгие типы и авто-верификация',
           detail:
-            'Код проверен через TypeScript strict + noUncheckedIndexedAccess, собран в Vite и протестирован браузерным агентом на десктопном (1280×800) и мобильном (390×844) экранах.',
+            'Код проверен через TypeScript strict + noUncheckedIndexedAccess, собран в Vite и протестирован в Chromium на десктопном (1280×720 / 1440×900) и мобильном (390×844) экранах.',
         },
       ],
     },
@@ -83,16 +91,22 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioContent> = {
     },
     actions: {
       openCase: 'Разбор архитектуры',
-      openDemo: 'Открыть Live Demo',
+      openCaseShort: 'Разбор',
+      openDemo: 'Live Demo',
       openGithub: 'GitHub',
+      liveBadge: 'ПРОДАКШЕН-ДЕМО',
       backToIndex: 'На главную',
       nextProject: 'Следующий проект',
       copyCmd: 'Копировать команду запуска',
       copied: 'Скопировано',
+      cmdCopiedStatus: 'Команда запуска скопирована в буфер обмена',
       copyEmail: 'Копировать',
+      emailCopiedStatus: 'Электронная почта скопирована в буфер обмена',
       sendEmail: 'Написать',
     },
     caseLabels: {
+      casePrefix: 'КЕЙС',
+      specLabel: 'СПЕЦИФИКАЦИЯ',
       problemHeading: 'Контекст и задача',
       problemSub: 'Почему система устроена именно так',
       pipelineHeading: 'Поток данных',
@@ -103,11 +117,11 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioContent> = {
     },
     contact: {
       kicker: 'КОНТАКТЫ И КОД',
-      title: 'Открыт к продуктовой разработке и сложным fullstack-задачам.',
+      title: 'Ищу команду в продукт — Frontend / Fullstack (TypeScript, React, Node.js).',
       telegramLabel: 'Telegram',
       githubLabel: 'GitHub',
       emailLabel: 'Электронная почта',
-      colophonNote: 'Влад · @VedaGithb · Спроектировано и собрано в связке с ИИ (React 19 + TypeScript + Motion)',
+      colophonNote: 'Влад · @VedaGithb · Собрано с агентным ИИ (React 19 + TypeScript + Motion)',
     },
     projects: [
       {
@@ -205,14 +219,14 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioContent> = {
         liveUrl: 'https://lms-client-k1nz.onrender.com',
         coldStartNote: 'Сервер на Render Free: первый запрос после простоя может занять ~25–30 сек.',
         summary:
-          'Полноценная учебная платформа с каталогом курсов по веб-разработке, интерактивным плеером уроков, сохранением прогресса чтения и единым Docker-развёртыванием через Nginx reverse proxy.',
+          'Учебная LMS на 9 курсов по веб-разработке: блочный плеер уроков с сохранением позиции скролла, трекинг прогресса в PostgreSQL и запуск одной командой в Docker.',
         problem:
-          'Платформа должна сочетать отзывчивый интерфейс чтения длинных технических уроков с надёжным хранением прогресса студента, фильтрацией каталога и простым запуском всей инфраструктуры одной командой.',
+          'Платформа сочетает интерфейс чтения длинных технических уроков с надёжным хранением прогресса студента, фильтрацией каталога и запуском всей инфраструктуры одной командой.',
         metrics: [
-          { value: '9 курсов', label: 'React, TS, Node, SQL, Docker, FastAPI' },
-          { value: 'React 19', label: 'TanStack Query v5 + Router 7' },
-          { value: 'Express 5', label: 'PostgreSQL pg pool + Zod + JWT' },
-          { value: 'Nginx', label: 'SPA fallback + API reverse proxy' },
+          { value: '9 курсов / 27 модулей', label: 'Каталог и программа обучения' },
+          { value: 'Память скролла', label: 'Автосохранение позиции чтения' },
+          { value: '1 команда Docker', label: 'Nginx + API + автосид init.sql' },
+          { value: 'Render Live', label: 'Продакшен-стенд + GitHub CI' },
         ],
         stack: [
           'React 19',
@@ -403,9 +417,19 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioContent> = {
       locationLabel: 'MSK · UTC+3',
       githubUrl: 'https://github.com/VedaGithb',
       githubHandle: '@VedaGithb',
+      githubDisplay: 'github.com/VedaGithb',
       telegramUrl: 'https://t.me/Zitkoy',
       telegramHandle: '@Zitkoy',
+      telegramDisplay: 't.me/Zitkoy',
       email: 'vladadyukov890@gmail.com',
+      portfolioRepoUrl: 'https://github.com/VedaGithb/portfolio',
+      lmsLiveUrl: 'https://lms-client-k1nz.onrender.com',
+    },
+    a11y: {
+      skipToContent: 'Skip to main content',
+      primaryNav: 'Primary navigation',
+      projectShortcuts: 'Project shortcuts',
+      langSwitch: 'Language switch',
     },
     nav: {
       work: 'Work 03',
@@ -414,20 +438,18 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioContent> = {
       contact: 'Contact',
     },
     hero: {
+      indexLabel: 'INDEX 2026',
       kicker: 'ENGINEERING PORTFOLIO · REACT 19 / TYPESCRIPT / NODE.JS',
-      aiBadge: 'BUILT WITH AI ORCHESTRATION',
+      aiBadge: 'Built with Agentic AI',
       headlineLines: [
-        'Web systems built with',
-        'strict types, clean architecture,',
-        'and predictable state.',
+        'Fullstack web systems',
+        'from SQL transactions',
+        'to React UI.',
       ],
       bioLead:
-        'I am Vlad. I build fullstack applications with TypeScript, React 19, and Node.js — from transactional PostgreSQL & Redis engines to responsive client interfaces.',
+        'I am Vlad. I build web applications with TypeScript, React 19, and Node.js — from concurrent PostgreSQL and Redis engines to responsive UIs.',
       bioTail:
-        'Below are three core projects. Each chapter includes an interactive live workbench right on the page alongside a full architectural breakdown.',
-      aiNoteLabel: 'ENGINEERED WITH AGENTIC AI',
-      aiNoteText:
-        'This showcase was intentionally built alongside an AI agent as a demonstration of AI-directed engineering: direct source inspection of all three repositories, strict ban on generic card templates, live interactive workbenches, and automated browser verification.',
+        'Below are three core projects, each paired with an interactive workbench and architecture breakdown.',
       ctaWork: 'Explore work',
       ctaContact: 'Get in touch',
       ledgerTitle: 'Selected Systems',
@@ -436,11 +458,11 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioContent> = {
     },
     aiWorkflow: {
       bandLeft: 'AI-ASSISTED ENGINEERING · HOW THIS SITE WAS BUILT',
-      bandRight: 'HUMAN DIRECTION × AGENTIC EXECUTION',
-      kicker: 'TRANSPARENT BUILD PIPELINE',
-      heading: 'AI as an engineering tool, not a template generator.',
+      bandRight: 'ARCHITECTURAL DIRECTION × AGENTIC EXECUTION',
+      kicker: 'BUILD WORKFLOW',
+      heading: 'How this site was built with agentic AI.',
       lead:
-        'This portfolio was built with agentic AI under strict architectural constraints. Instead of generic marketing copy, it follows a verifiable pipeline: inspecting real project codebases → enforcing a zero-card design system → writing live interactive models → automated browser QA.',
+        'Every metric, schema, and simulator comes straight from my repositories: the agent read SQL dumps, controllers, and k6 benchmarks, built interactive React models, and verified the layout in Chromium.',
       repoCta: 'Portfolio source on GitHub',
       steps: [
         {
@@ -451,9 +473,9 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioContent> = {
         },
         {
           num: '02',
-          title: 'Anti-Slop Design Constraints',
+          title: 'Zero-Card Editorial Layout',
           detail:
-            'Strict constraints banned generic AI clichés: zero rounded section cards, zero emoji decoration, zero neon glows—relying solely on Swiss-editorial typography and 1px hairlines.',
+            'Built on a Swiss-editorial grid with 1px hairlines, Onest + JetBrains Mono typography, and zero rounded section cards or neon gradients.',
         },
         {
           num: '03',
@@ -465,7 +487,7 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioContent> = {
           num: '04',
           title: 'Strict Types & Browser QA',
           detail:
-            'Verified via TypeScript strict + noUncheckedIndexedAccess, Vite production builds, and automated Chromium inspection across desktop (1280×800) and mobile (390×844) viewports.',
+            'Verified via TypeScript strict + noUncheckedIndexedAccess, Vite production builds, and automated Chromium inspection across desktop (1280×720 / 1440×900) and mobile (390×844) viewports.',
         },
       ],
     },
@@ -477,16 +499,22 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioContent> = {
     },
     actions: {
       openCase: 'Architecture breakdown',
-      openDemo: 'Open Live Demo',
+      openCaseShort: 'Case study',
+      openDemo: 'Live Demo',
       openGithub: 'GitHub',
+      liveBadge: 'LIVE PRODUCTION',
       backToIndex: 'Back to index',
       nextProject: 'Next project',
       copyCmd: 'Copy quickstart command',
       copied: 'Copied',
+      cmdCopiedStatus: 'Quickstart command copied to clipboard',
       copyEmail: 'Copy',
+      emailCopiedStatus: 'Email address copied to clipboard',
       sendEmail: 'Email',
     },
     caseLabels: {
+      casePrefix: 'CASE',
+      specLabel: 'SPECIFICATION',
       problemHeading: 'Context & problem',
       problemSub: 'Why the system is designed this way',
       pipelineHeading: 'Execution pipeline',
@@ -497,11 +525,11 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioContent> = {
     },
     contact: {
       kicker: 'CONTACT & SOURCE',
-      title: 'Available for product engineering and fullstack system work.',
+      title: 'Looking for a product team — Frontend / Fullstack (TypeScript, React, Node.js).',
       telegramLabel: 'Telegram',
       githubLabel: 'GitHub',
       emailLabel: 'Email',
-      colophonNote: 'Vlad · @VedaGithb · Engineered with Agentic AI (React 19 + TypeScript + Motion)',
+      colophonNote: 'Vlad · @VedaGithb · Built with Agentic AI (React 19 + TypeScript + Motion)',
     },
     projects: [
       {
@@ -603,10 +631,10 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioContent> = {
         problem:
           'Technical learning requires distraction-free reading with code snippets, reliable lesson progress persistence across devices, and reproducible one-command container orchestration.',
         metrics: [
-          { value: '9 courses', label: 'React, TS, Node, SQL, Docker, FastAPI' },
-          { value: 'React 19', label: 'TanStack Query v5 + Router 7' },
-          { value: 'Express 5', label: 'PostgreSQL pg pool + Zod + JWT' },
-          { value: 'Nginx', label: 'SPA fallback + API reverse proxy' },
+          { value: '9 courses / 27 modules', label: 'Catalog & learning curriculum' },
+          { value: 'Scroll memory', label: 'Auto-saves reading position' },
+          { value: '1-cmd Docker', label: 'Nginx + API + auto-seeded DB' },
+          { value: 'Render Live', label: 'Production deploy + GitHub CI' },
         ],
         stack: [
           'React 19',
@@ -688,7 +716,7 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioContent> = {
         metrics: [
           { value: '25 / 5 min', label: 'Focus (#FF6B4A) & Break (#4AFFB4) modes' },
           { value: '0 junk rows', label: 'DB write only upon completed session' },
-          { value: '3 ranks', label: 'Новичок → Фокусник → Мастер фокуса' },
+          { value: '3 ranks', label: 'Beginner → Focused → Focus Master' },
           { value: '6 sessions', label: 'Daily goal bar & task time tracking' },
         ],
         stack: [
